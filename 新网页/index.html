@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>多智能体协作空间</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <div class="branding">
+                <h1>多智能体协作空间</h1>
+                <p>定制你的机器人团队，共享聊天、讨论与资料。</p>
+            </div>
+            <div class="session-info">
+                <button class="ghost" id="resetWorkspaceBtn" type="button">重置当前会话</button>
+                <span id="botCountBadge" class="badge">机器人: 0</span>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="panel config-panel">
+                <div class="panel-header">
+                    <h2>创建机器人</h2>
+                    <p>为机器人设置身份、提示词以及参考链接，它将基于这些信息协作。</p>
+                </div>
+                <form id="botForm" class="bot-form">
+                    <div class="field-group">
+                        <label for="botName">机器人名称</label>
+                        <input id="botName" name="botName" type="text" placeholder="例如：法规助手" required />
+                    </div>
+                    <div class="field-group">
+                        <label for="botPersona">提示词 / 人设</label>
+                        <textarea id="botPersona" name="botPersona" rows="4" placeholder="描述它的语气、擅长领域、回答风格" required></textarea>
+                    </div>
+                    <div class="field-group">
+                        <label for="botReference">参考链接（可选）</label>
+                        <input id="botReference" name="botReference" type="url" placeholder="粘贴网址让机器人模仿该站点" />
+                    </div>
+                    <div class="field-group inline">
+                        <label for="botColor">卡片颜色</label>
+                        <input id="botColor" name="botColor" type="color" value="#4a8fe7" />
+                        <label class="switch">
+                            <input id="botAutoReply" name="botAutoReply" type="checkbox" />
+                            <span class="slider"></span>
+                            <span class="switch-label">自动回复</span>
+                        </label>
+                    </div>
+                    <button class="primary" type="submit">添加机器人</button>
+                </form>
+
+                
+            </section>
+
+            <section class="panel gallery-panel">
+                <div class="panel-header">
+                    <h2>我的机器人</h2>
+                    <p>点击卡片即可将机器人加入当前聊天室。</p>
+                </div>
+                <div id="botGallery" class="bot-gallery" aria-live="polite"></div>
+            </section>
+
+            <section class="panel chat-panel">
+                <div class="panel-header">
+                    <h2>多方聊天室</h2>
+                    <p id="activeParticipants">参与者：仅用户</p>
+                </div>
+                <div id="chatTimeline" class="chat-timeline" aria-live="polite"></div>
+                <div class="chat-attachments" id="attachmentPreview" hidden></div>
+                <form id="messageForm" class="message-form">
+                    <textarea id="messageInput" rows="2" placeholder="输入消息，按 Ctrl+Enter 发送"></textarea>
+                    <div class="form-actions">
+                        <label class="attachment-btn" for="attachmentInput">📎 附件</label>
+                        <input id="attachmentInput" type="file" multiple accept="image/*,.pdf,.doc,.docx,.txt" hidden />
+                        <button class="secondary" id="botDiscussionBtn" type="button">机器人讨论</button>
+                        <button class="primary" type="submit">发送</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <template id="botCardTemplate">
+        <article class="bot-card" tabindex="0">
+            <header class="bot-card__header">
+                <div class="bot-card__avatar"></div>
+                <div>
+                    <h3 class="bot-card__title"></h3>
+                    <p class="bot-card__meta"></p>
+                </div>
+            </header>
+            <p class="bot-card__persona"></p>
+            <div class="bot-card__actions">
+                <button class="secondary" data-role="toggle" type="button">加入聊天室</button>
+                <button class="ghost" data-role="remove" type="button">删除</button>
+            </div>
+        </article>
+    </template>
+
+    <template id="messageTemplate">
+        <div class="message">
+            <div class="message__meta">
+                <span class="message__author"></span>
+                <time class="message__time"></time>
+            </div>
+            <p class="message__content"></p>
+            <div class="message__attachments"></div>
+        </div>
+    </template>
+
+    <script src="llm-adapter.js" defer></script>
+    <script src="app.js" defer></script>
+</body>
+</html>
+
